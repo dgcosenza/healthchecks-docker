@@ -25,7 +25,12 @@ trap cleanup TERM INT
 if [ "${DB:-sqlite}" = "sqlite" ]; then
   DB_DIR="$(dirname "${DB_NAME:-/data/hc.sqlite}")"
   if [ ! -w "${DB_DIR}" ]; then
-    echo "WARN: ${DB_DIR} is not writable by uid $(id -u):$(id -g) (host bind-mount likely owned by root; run 'chown -R 1000:1000 ./data' on host for persistent SQLite DB). Falling back to /tmp/healthchecks-data." >&2
+    if awk -v d="${DB_DIR}" '$2 == d {f=1} END {exit !f}' /proc/mounts 2>/dev/null && [ "${ALLOW_EPHEMERAL_FALLBACK:-false}" != "true" ]; then
+      echo "ERROR: Mounted volume ${DB_DIR} is not writable by UID $(id -u):GID $(id -g)." >&2
+      echo "Fix: run 'chown -R $(id -u):$(id -g) <host_data_dir>' or use a Docker named volume (or set ALLOW_EPHEMERAL_FALLBACK=true)." >&2
+      exit 1
+    fi
+    echo "WARN: ${DB_DIR} is not writable by uid $(id -u):$(id -g); using ephemeral /tmp/healthchecks-data." >&2
     mkdir -p /tmp/healthchecks-data
     export DB_NAME="/tmp/healthchecks-data/hc.sqlite"
   fi
