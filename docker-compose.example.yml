@@ -23,8 +23,13 @@ services:
     secrets:
       - hc_secret_key
     volumes:
-      - ./data:/data
+      - healthchecks_data:/data
+      # For a host bind mount, pre-create with UID/GID 1000:1000 (mkdir -p ./data && chown 1000:1000 ./data):
+      # - ./data:/data
 
 secrets:
   hc_secret_key:
     file: ./secrets/hc_secret_key.txt
+
+volumes:
+  healthchecks_data:
