@@ -88,8 +88,9 @@ RUN --mount=type=bind,target=/wheels,source=/wheels,from=builder \
         tzdata \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
-    && pip install --no-cache-dir --upgrade pip setuptools \
     && pip install --no-cache-dir --no-index --find-links=/wheels /wheels/*.whl \
+    && (python3 -m pip uninstall -y pip setuptools wheel || true) \
+    && rm -rf /usr/local/lib/python3.*/ensurepip /usr/local/bin/pip* \
     && groupadd --gid 1000 hc \
     && useradd --uid 1000 --gid 1000 --home-dir /data --shell /usr/sbin/nologin --create-home hc \
     && mkdir -p /data \
