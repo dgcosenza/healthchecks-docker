@@ -50,8 +50,8 @@ A hardened, rootless multi-arch **Healthchecks** (`healthchecks.io`) self-hosted
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 104.3 MB, arm64: 322.7 MB` |
 | Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/healthchecks@sha256:27a3385a3bffa267fa82fb5c75d01a85c1396cca4ada2d9b5475378c99bc6dc3` |
-| GHCR mirror | `ghcr.io/dgcosenza/healthchecks@sha256:27a3385a3bffa267fa82fb5c75d01a85c1396cca4ada2d9b5475378c99bc6dc3` |
+| Published multi-arch digest | `dgcosenza/healthchecks@sha256:ecb4bdf64253353bfbe1e6e16be1cab69595179850d925ec8eaba6b02062c423` |
+| GHCR mirror | `ghcr.io/dgcosenza/healthchecks@sha256:ecb4bdf64253353bfbe1e6e16be1cab69595179850d925ec8eaba6b02062c423` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (24 upstream-unfixed) |
 <!-- versions:end -->
