@@ -28,7 +28,7 @@
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/healthchecks-docker?logo=github)](https://github.com/dgcosenza/healthchecks-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 
-A hardened, rootless multi-arch **Healthchecks** (`healthchecks.io`) self-hosted cron and background-job monitoring server built from official `healthchecks/healthchecks` source on **Debian 13 (`trixie-slim`) + Python 3.14** — maintained by **Daniel G. Cosenza from FNX Labs**.
+A hardened, rootless multi-arch **Healthchecks** (`healthchecks.io`) self-hosted cron and background-job monitoring server built from official `healthchecks/healthchecks` source on **Debian 13 (`trixie-slim`) + Python 3.13** — maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/healthchecks`](https://hub.docker.com/r/dgcosenza/healthchecks)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/healthchecks`](https://github.com/dgcosenza/healthchecks-docker/pkgs/container/healthchecks) (identical signed multi-arch digest)
@@ -44,7 +44,7 @@ A hardened, rootless multi-arch **Healthchecks** (`healthchecks.io`) self-hosted
 | Component | Resolved Version |
 | --- | --- |
 | Healthchecks | `5.0.3` |
-| Python | `3.14.10` |
+| Python | `3.13 (Debian 13)` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
@@ -143,7 +143,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/healthchecks:loca
 
 ## Update Policy
 
-[`.github/workflows/daily.yml`](https://github.com/dgcosenza/healthchecks-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:45 UTC** with `--no-cache`: resolves latest `healthchecks/healthchecks` release and `python:3.14-slim-trixie` digest; rebuilds patched wheels; runs live smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`; publishes identical Cosign-signed SLSA L3 digests to Docker Hub and GHCR (plus optional secondary OCI mirrors); syncs docs & Hub overview; and manages a single `ci-failure` issue.
+[`.github/workflows/daily.yml`](https://github.com/dgcosenza/healthchecks-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:45 UTC** with `--no-cache`: resolves latest `healthchecks/healthchecks` release and `debian:13.8-slim` digest; rebuilds patched wheels on Debian Security-maintained Python 3.13; runs live smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`; publishes identical Cosign-signed SLSA L3 digests to Docker Hub and GHCR (plus optional secondary OCI mirrors); syncs docs & Hub overview; and manages a single `ci-failure` issue.
 
 ## Design Decisions
 

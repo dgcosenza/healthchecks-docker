@@ -1,11 +1,10 @@
 # syntax=docker/dockerfile:1.7
 
-ARG PYTHON_BASE=python:3.14.10-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+ARG DEBIAN_BASE=debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 ARG HEALTHCHECKS_VERSION=5.0.3
-ARG PYTHON_VERSION=3.14.10
 
-# ---- Stage 1: fetch tagged healthchecks/healthchecks source and compile patched wheels ----
-FROM ${PYTHON_BASE} AS builder
+# ---- Stage 1: fetch tagged healthchecks/healthchecks source and compile patched wheels on Debian 13 Python 3.13 ----
+FROM ${DEBIAN_BASE} AS builder
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -25,10 +24,14 @@ RUN apt-get update \
         libmariadb-dev \
         libpq-dev \
         pkg-config \
+        python3 \
+        python3-dev \
+        python3-venv \
     && rm -rf /var/lib/apt/lists/* \
     && git clone --depth 1 --branch "v${HEALTHCHECKS_VERSION}" https://github.com/healthchecks/healthchecks.git /opt/healthchecks \
-    && pip install --no-cache-dir --upgrade pip setuptools wheel \
-    && pip wheel --no-cache-dir --wheel-dir /wheels \
+    && python3 -m venv /opt/healthchecks/.venv \
+    && /opt/healthchecks/.venv/bin/pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && /opt/healthchecks/.venv/bin/pip install --no-cache-dir \
         apprise \
         gunicorn \
         mysqlclient \
@@ -38,16 +41,17 @@ RUN apt-get update \
         "oauthlib>=4.0.1" \
         "urllib3>=2.8.0" \
         -r /opt/healthchecks/requirements.txt \
+    && (/opt/healthchecks/.venv/bin/pip uninstall -y pip setuptools wheel || true) \
+    && rm -rf /opt/healthchecks/.venv/bin/pip* \
     && cp /opt/healthchecks/docker/fetchstatus.py /tmp/fetchstatus.py \
     && cp /opt/healthchecks/docker/gunicorn.conf.py /tmp/gunicorn.conf.py \
     && rm -rf /opt/healthchecks/.git /opt/healthchecks/.github /opt/healthchecks/stuff /opt/healthchecks/docker \
     && mv /tmp/fetchstatus.py /tmp/gunicorn.conf.py /opt/healthchecks/
 
-# ---- Stage 2: hardened, non-root Debian 13 + Python 3.14 runtime ----
-FROM ${PYTHON_BASE} AS runtime
+# ---- Stage 2: hardened, rootless Debian 13 runtime (Debian Security-maintained Python 3.13) ----
+FROM ${DEBIAN_BASE} AS runtime
 
 ARG HEALTHCHECKS_VERSION
-ARG PYTHON_VERSION
 ARG BUILD_DATE=unknown
 ARG IMAGE_REVISION=""
 ARG IMAGE_SOURCE="https://github.com/dgcosenza/healthchecks-docker"
@@ -64,32 +68,29 @@ LABEL org.opencontainers.image.title="Healthchecks (Debian 13)" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
       org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
-      io.github.dgcosenza.healthchecks.upstream_version="${HEALTHCHECKS_VERSION}" \
-      io.github.dgcosenza.healthchecks.python_version="${PYTHON_VERSION}"
+      io.github.dgcosenza.healthchecks.upstream_version="${HEALTHCHECKS_VERSION}"
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     USE_GZIP_MIDDLEWARE=True \
     TZ=Etc/UTC \
-    GUNICORN_PORT=8000
+    GUNICORN_PORT=8000 \
+    PATH="/opt/healthchecks/.venv/bin:${PATH}"
 
 WORKDIR /opt/healthchecks
 
-# hadolint ignore=DL3013
-RUN --mount=type=bind,target=/wheels,source=/wheels,from=builder \
-    apt-get update \
+RUN apt-get update \
     && apt-get -y upgrade \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
         libcurl4t64 \
         libmariadb3 \
         libpq5 \
+        python3 \
         tini \
         tzdata \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
-    && pip install --no-cache-dir --upgrade pip setuptools \
-    && pip install --no-cache-dir --no-index --find-links=/wheels /wheels/*.whl \
     && groupadd --gid 1000 hc \
     && useradd --uid 1000 --gid 1000 --home-dir /data --shell /usr/sbin/nologin --create-home hc \
     && mkdir -p /data \
@@ -100,8 +101,8 @@ COPY --chmod=0755 scripts/run.sh /opt/healthchecks/run.sh
 
 RUN rm -f /opt/healthchecks/hc/local_settings.py \
     && chmod 0755 /opt/healthchecks/fetchstatus.py /opt/healthchecks/manage.py \
-    && DEBUG=False SECRET_KEY=build-key ./manage.py collectstatic --noinput \
-    && DEBUG=False SECRET_KEY=build-key ./manage.py compress
+    && DEBUG=False SECRET_KEY=build-key /opt/healthchecks/.venv/bin/python ./manage.py collectstatic --noinput \
+    && DEBUG=False SECRET_KEY=build-key /opt/healthchecks/.venv/bin/python ./manage.py compress
 
 VOLUME ["/data"]
 EXPOSE 8000/tcp
@@ -109,7 +110,7 @@ EXPOSE 8000/tcp
 USER 1000:1000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
-    CMD ["/opt/healthchecks/fetchstatus.py"]
+    CMD ["/opt/healthchecks/.venv/bin/python", "/opt/healthchecks/fetchstatus.py"]
 
 ENTRYPOINT ["/usr/bin/tini", "--"]
 CMD ["/opt/healthchecks/run.sh"]

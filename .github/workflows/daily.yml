@@ -122,17 +122,9 @@ jobs:
           fi
           [ -n "$VER" ] || VER="${UPSTREAM_VERSION_DEFAULT}"
 
-          PY_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/python/tags/3.14-slim-trixie" | jq -r '.digest // empty')"
-          PYTHON_BASE="python:3.14-slim-trixie"
-          [ -n "$PY_DIGEST" ] && PYTHON_BASE="${PYTHON_BASE}@${PY_DIGEST}"
-          PYTHON_VERSION="3.14"
-          # Extract exact 3.14.x patch tag matching PY_DIGEST if available
-          if [ -n "$PY_DIGEST" ]; then
-            EXACT_PY="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/python/tags?page_size=40&name=3.14." \
-              | jq -r --arg d "$PY_DIGEST" '.results[] | select(.digest == $d and (.name | test("^3\.14\.[0-9]+-slim-trixie$"))) | .name' \
-              | head -n1 | sed 's/-slim-trixie$//' || true)"
-            [ -n "$EXACT_PY" ] && PYTHON_VERSION="$EXACT_PY"
-          fi
+          BASE_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/debian/tags/trixie-slim" | jq -r '.digest // empty')"
+          DEBIAN_BASE="debian:trixie-slim"
+          [ -n "$BASE_DIGEST" ] && DEBIAN_BASE="${DEBIAN_BASE}@${BASE_DIGEST}"
 
           BUILD_DATE="$(date -u +%Y%m%d)"
           BUILD_DATE_ISO="$(date -u +%Y-%m-%d)"
@@ -140,10 +132,10 @@ jobs:
           echo "# Upstream Changes (${BUILD_DATE_ISO})" > upstream-changes.md
           {
             echo "upstream_version=${VER}"
-            echo "python_version=${PYTHON_VERSION}"
-            echo "python_base=${PYTHON_BASE}"
-            echo "debian_base=${PYTHON_BASE}"
-            echo "base_digest=${PY_DIGEST}"
+            echo "python_version=3.13 (Debian 13)"
+            echo "python_base=${DEBIAN_BASE}"
+            echo "debian_base=${DEBIAN_BASE}"
+            echo "base_digest=${BASE_DIGEST}"
             echo "build_date=${BUILD_DATE}"
             echo "build_date_iso=${BUILD_DATE_ISO}"
             echo "created=${CREATED}"
@@ -202,8 +194,7 @@ jobs:
             ${{ env.IMAGE_NAME }}:ci-candidate-${{ matrix.arch }}
           build-args: |
             HEALTHCHECKS_VERSION=${{ needs.resolve.outputs.upstream_version }}
-            PYTHON_VERSION=${{ needs.resolve.outputs.python_version }}
-            PYTHON_BASE=${{ needs.resolve.outputs.python_base }}
+            DEBIAN_BASE=${{ needs.resolve.outputs.debian_base }}
             BUILD_DATE=${{ needs.resolve.outputs.created }}
             IMAGE_REVISION=${{ github.sha }}
             IMAGE_SOURCE=https://github.com/${{ github.repository }}
@@ -351,8 +342,7 @@ jobs:
           outputs: type=image,name=ghcr.io/${{ env.IMAGE_NAME }},push-by-digest=true,name-canonical=true,push=true
           build-args: |
             HEALTHCHECKS_VERSION=${{ needs.resolve.outputs.upstream_version }}
-            PYTHON_VERSION=${{ needs.resolve.outputs.python_version }}
-            PYTHON_BASE=${{ needs.resolve.outputs.python_base }}
+            DEBIAN_BASE=${{ needs.resolve.outputs.debian_base }}
             BUILD_DATE=${{ needs.resolve.outputs.created }}
             IMAGE_REVISION=${{ github.sha }}
             IMAGE_SOURCE=https://github.com/${{ github.repository }}
@@ -717,7 +707,7 @@ jobs:
                 "Python": $python_version,
                 "Base OS": ("Debian " + $debian_version + " (trixie-slim)")
               },
-              base_image: "python:3.14-slim-trixie",
+              base_image: "debian:trixie-slim",
               base_digest: $base_digest,
               debian_version: $debian_version,
               build_date: $build_date,
