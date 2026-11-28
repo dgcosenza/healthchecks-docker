@@ -1,0 +1,30 @@
+services:
+  healthchecks:
+    image: dgcosenza/healthchecks:latest
+    container_name: healthchecks
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      TZ: "Etc/UTC"
+      DB: "sqlite"
+      DB_NAME: "/data/hc.sqlite"
+      SECRET_KEY_FILE: "/run/secrets/hc_secret_key"
+      ALLOWED_HOSTS: "hc.example.test"
+      SITE_ROOT: "https://hc.example.test"
+      SITE_NAME: "Healthchecks"
+      DEFAULT_FROM_EMAIL: "alerts@example.test"
+      REGISTRATION_OPEN: "False"
+      GUNICORN_WORKERS: "2"
+    secrets:
+      - hc_secret_key
+    volumes:
+      - ./data:/data
+
+secrets:
+  hc_secret_key:
+    file: ./secrets/hc_secret_key.txt
