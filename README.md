@@ -5,6 +5,7 @@
 [![Gitleaks Secret Scan](https://github.com/dgcosenza/healthchecks-docker/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/dgcosenza/healthchecks-docker/actions/workflows/gitleaks.yml)
 [![Public Content Check](https://github.com/dgcosenza/healthchecks-docker/actions/workflows/public-check.yml/badge.svg)](https://github.com/dgcosenza/healthchecks-docker/actions/workflows/public-check.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dgcosenza/healthchecks-docker/badge)](https://scorecard.dev/viewer/?uri=github.com/dgcosenza/healthchecks-docker)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17212/badge)](https://www.bestpractices.dev/projects/17212)
 
 [![Trivy + Grype: 0 Fixable CVEs](https://img.shields.io/badge/Trivy%20%2B%20Grype-0%20fixable%20CVEs-brightgreen?logo=trivy&logoColor=white)](https://github.com/dgcosenza/healthchecks-docker/security/code-scanning)
 [![Signed: Cosign OIDC](https://img.shields.io/badge/signed-Cosign%20OIDC-blueviolet)](https://github.com/dgcosenza/healthchecks-docker#supply-chain-verification)
