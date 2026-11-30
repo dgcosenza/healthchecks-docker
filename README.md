@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/healthchecks-docker?logo=github)](https://github.com/dgcosenza/healthchecks-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/healthchecks?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/healthchecks)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/healthchecks/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/healthchecks)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/healthchecks-docker/pkgs/container/healthchecks)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/healthchecks-docker/pkgs/container/healthchecks)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/healthchecks-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-BSD--3--Clause-green?logo=opensourceinitiative&logoColor=white)](https://github.com/healthchecks/healthchecks/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/healthchecks-docker?logo=github)](https://github.com/dgcosenza/healthchecks-docker/issues)
@@ -33,6 +33,7 @@ A hardened, rootless multi-arch **Healthchecks** (`healthchecks.io`) self-hosted
 
 - **Docker Hub:** [`dgcosenza/healthchecks`](https://hub.docker.com/r/dgcosenza/healthchecks)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/healthchecks`](https://github.com/dgcosenza/healthchecks-docker/pkgs/container/healthchecks) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/healthchecks`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/healthchecks-docker`](https://github.com/dgcosenza/healthchecks-docker)
 
 ## Overview
@@ -52,6 +53,7 @@ A hardened, rootless multi-arch **Healthchecks** (`healthchecks.io`) self-hosted
 | Last verified build (UTC) | `2026-11-29` |
 | Published multi-arch digest | `dgcosenza/healthchecks@sha256:9a4ad8dc56aed5c63d7469fb6fcfdbef4842bffb8d8b07ab0572b59cf92c4f3f` |
 | GHCR mirror | `ghcr.io/dgcosenza/healthchecks@sha256:9a4ad8dc56aed5c63d7469fb6fcfdbef4842bffb8d8b07ab0572b59cf92c4f3f` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/healthchecks@sha256:9a4ad8dc56aed5c63d7469fb6fcfdbef4842bffb8d8b07ab0572b59cf92c4f3f` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (24 upstream-unfixed) |
 <!-- versions:end -->
