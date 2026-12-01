@@ -33,7 +33,7 @@ A hardened, rootless multi-arch **Healthchecks** (`healthchecks.io`) self-hosted
 
 - **Docker Hub:** [`dgcosenza/healthchecks`](https://hub.docker.com/r/dgcosenza/healthchecks)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/healthchecks`](https://github.com/dgcosenza/healthchecks-docker/pkgs/container/healthchecks) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/healthchecks`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/healthchecks`](https://gitlab.com/dgcosenza/containers/container_registry/13089911) (identical signed digest)
 - **Source Repository:** [`dgcosenza/healthchecks-docker`](https://github.com/dgcosenza/healthchecks-docker)
 
 ## Overview
@@ -59,6 +59,8 @@ A hardened, rootless multi-arch **Healthchecks** (`healthchecks.io`) self-hosted
 <!-- versions:end -->
 
 ## Supported Tags
+
+Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/healthchecks`), **GHCR** (`ghcr.io/dgcosenza/healthchecks`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/healthchecks`).
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -135,6 +137,8 @@ cosign verify \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   ghcr.io/dgcosenza/healthchecks:latest
 
+# Identical signed digests are also verifiable on Docker Hub (dgcosenza/healthchecks:latest) and GitLab (registry.gitlab.com/dgcosenza/containers/healthchecks:latest)
+
 gh attestation verify oci://ghcr.io/dgcosenza/healthchecks:latest --owner dgcosenza
 ```
 
@@ -153,7 +157,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/healthchecks:loca
 
 ## Update Policy
 
-[`.github/workflows/daily.yml`](https://github.com/dgcosenza/healthchecks-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:45 UTC** with `--no-cache`: resolves latest `healthchecks/healthchecks` release and `debian:13.8-slim` digest; rebuilds patched wheels on Debian Security-maintained Python 3.13; runs live smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`; publishes identical Cosign-signed SLSA L3 digests to Docker Hub and GHCR (plus optional secondary OCI mirrors); syncs docs & Hub overview; and manages a single `ci-failure` issue.
+[`.github/workflows/daily.yml`](https://github.com/dgcosenza/healthchecks-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:45 UTC** with `--no-cache`: resolves latest `healthchecks/healthchecks` release and `debian:13.8-slim` digest; rebuilds patched wheels on Debian Security-maintained Python 3.13; runs live smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`; publishes identical Cosign-signed SLSA L3 digests to Docker Hub, GHCR, and GitLab Container Registry; syncs docs & Hub overview; and manages a single `ci-failure` issue.
 
 ## Design Decisions
 
