@@ -49,26 +49,9 @@ RUN apt-get update \
     && mv /tmp/fetchstatus.py /tmp/gunicorn.conf.py /opt/healthchecks/
 
 # ---- Stage 2: hardened, rootless Debian 13 runtime (Debian Security-maintained Python 3.13) ----
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 
-ARG HEALTHCHECKS_VERSION
-ARG BUILD_DATE=unknown
-ARG IMAGE_REVISION=""
-ARG IMAGE_SOURCE="https://github.com/dgcosenza/healthchecks-docker"
 ARG DEBIAN_FRONTEND=noninteractive
-
-LABEL org.opencontainers.image.title="Healthchecks (Debian 13)" \
-      org.opencontainers.image.description="Hardened, rootless multi-arch Healthchecks.io cron monitoring server built from official source on Debian 13 (trixie-slim), maintained by Daniel G. Cosenza from FNX Labs." \
-      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/healthchecks" \
-      org.opencontainers.image.source="${IMAGE_SOURCE}" \
-      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
-      org.opencontainers.image.version="${HEALTHCHECKS_VERSION}" \
-      org.opencontainers.image.revision="${IMAGE_REVISION}" \
-      org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
-      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
-      io.github.dgcosenza.healthchecks.upstream_version="${HEALTHCHECKS_VERSION}"
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
@@ -104,6 +87,25 @@ RUN rm -f /opt/healthchecks/hc/local_settings.py \
     && DEBUG=False SECRET_KEY=build-key /opt/healthchecks/.venv/bin/python ./manage.py collectstatic --noinput \
     && DEBUG=False SECRET_KEY=build-key /opt/healthchecks/.venv/bin/python ./manage.py compress
 
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG HEALTHCHECKS_VERSION
+ARG BUILD_DATE=unknown
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/healthchecks-docker"
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/opt/healthchecks/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    USE_GZIP_MIDDLEWARE=True \
+    TZ=Etc/UTC \
+    GUNICORN_PORT=8000
+
+WORKDIR /opt/healthchecks
 VOLUME ["/data"]
 EXPOSE 8000/tcp
 
@@ -114,3 +116,16 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
 
 ENTRYPOINT ["/usr/bin/tini", "--"]
 CMD ["/opt/healthchecks/run.sh"]
+
+LABEL org.opencontainers.image.title="Healthchecks (Debian 13)" \
+      org.opencontainers.image.description="Hardened, rootless multi-arch Healthchecks.io cron monitoring server built from official source on Debian 13 (trixie-slim), maintained by Daniel G. Cosenza from FNX Labs." \
+      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/healthchecks" \
+      org.opencontainers.image.source="${IMAGE_SOURCE}" \
+      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
+      org.opencontainers.image.version="${HEALTHCHECKS_VERSION}" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}" \
+      org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
+      io.github.dgcosenza.healthchecks.upstream_version="${HEALTHCHECKS_VERSION}"
