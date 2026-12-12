@@ -29,6 +29,7 @@ RUN apt-get update \
         python3-venv \
     && rm -rf /var/lib/apt/lists/* \
     && git clone --depth 1 --branch "v${HEALTHCHECKS_VERSION}" https://github.com/healthchecks/healthchecks.git /opt/healthchecks \
+    && sed -i -E 's/^([Dd]jango(\[[^]]*\])?)==6\.1\.[0-3]([[:space:]]|$)/\1>=6.1.4,<6.2\3/' /opt/healthchecks/requirements.txt \
     && python3 -m venv /opt/healthchecks/.venv \
     && /opt/healthchecks/.venv/bin/pip install --no-cache-dir --upgrade pip setuptools wheel \
     && /opt/healthchecks/.venv/bin/pip install --no-cache-dir \
