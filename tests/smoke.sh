@@ -37,7 +37,7 @@ fi
 
 echo "==> Verifying non-root execution, /health endpoint, and Django web response"
 [ "$(docker exec "$CTR" id -u)" = "1000" ]
-docker exec "$CTR" /opt/healthchecks/.venv/bin/python /opt/healthchecks/fetchstatus.py | grep -q "Status OK"
+docker exec "$CTR" /opt/healthchecks/.venv/bin/python /opt/healthchecks/fetchstatus.py | grep "Status OK" >/dev/null
 docker exec "$CTR" python3 -c "import urllib.request; r = urllib.request.urlopen('http://127.0.0.1:8000/'); assert r.status == 200 and b'Healthchecks' in r.read()"
 
 echo "==> Negative healthcheck test (stopped Gunicorn)"
