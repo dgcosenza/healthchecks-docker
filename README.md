@@ -50,12 +50,12 @@ A hardened, rootless multi-arch **Healthchecks** (`healthchecks.io`) self-hosted
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 104.1 MB, arm64: 313.5 MB` |
-| Last verified build (UTC) | `2026-12-14` |
-| Published multi-arch digest | `dgcosenza/healthchecks@sha256:50deb44c57281a8092e84332290570a59dd228f2861f7d30eca71f6cadc9f6c2` |
-| GHCR mirror | `ghcr.io/dgcosenza/healthchecks@sha256:50deb44c57281a8092e84332290570a59dd228f2861f7d30eca71f6cadc9f6c2` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/healthchecks@sha256:50deb44c57281a8092e84332290570a59dd228f2861f7d30eca71f6cadc9f6c2` |
+| Last verified build (UTC) | `2026-12-16` |
+| Published multi-arch digest | `dgcosenza/healthchecks@sha256:58e1a9d199f8ebd526b6b5fa8289bf9c850ccab27d80e405f14e554bf99a0da1` |
+| GHCR mirror | `ghcr.io/dgcosenza/healthchecks@sha256:58e1a9d199f8ebd526b6b5fa8289bf9c850ccab27d80e405f14e554bf99a0da1` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/healthchecks@sha256:58e1a9d199f8ebd526b6b5fa8289bf9c850ccab27d80e405f14e554bf99a0da1` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (26 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (27 upstream-unfixed) |
 <!-- versions:end -->
 
 ## Supported Tags
