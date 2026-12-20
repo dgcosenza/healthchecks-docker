@@ -29,6 +29,7 @@
 [![Upstream License](https://img.shields.io/badge/upstream-BSD--3--Clause-green?logo=opensourceinitiative&logoColor=white)](https://github.com/healthchecks/healthchecks/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/healthchecks-docker?logo=github)](https://github.com/dgcosenza/healthchecks-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
+[![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
 A hardened, rootless multi-arch **Healthchecks** (`healthchecks.io`) self-hosted cron and background-job monitoring server built from official `healthchecks/healthchecks` source on **Debian 13 (`trixie-slim`) + Python 3.13** — maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -70,6 +71,8 @@ Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/
 | `<version>-<YYYYMMDD>` | **Immutable** | Date-stamped daily security rebuild. |
 | `sha-<short>` | **Immutable** | Git commit tag from this repository. |
 
+
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 ## Supported Architectures
 
 | Architecture | Status | Verification |
