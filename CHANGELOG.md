@@ -5,6 +5,17 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [5.1] — 2026-12-25
+
+### Automated Daily Build
+- Verified components: Healthchecks `5.1`, Python `3.13 (Debian 13)`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
+- CVEs resolved since previous scan: `CVE-2026-19445`.
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/healthchecks@sha256:1b09fc43d27ff63a1adc11468314701d734b9b4dfcb0479c67376fb34527c47d` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [5.1] — 2026-12-24
 
 ### Automated Daily Build
