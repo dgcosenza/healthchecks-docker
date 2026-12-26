@@ -13,14 +13,13 @@ fi
 
 PIDS=()
 cleanup() {
-  echo "Shutdown signal received; terminating Healthchecks processes..."
+  echo "Shutdown signal received; terminating Healthchecks processes"
   for pid in "${PIDS[@]}"; do
     kill -TERM "$pid" 2>/dev/null || true
   done
   wait || true
-  exit 0
 }
-trap cleanup TERM INT
+trap 'cleanup; exit 0' TERM INT
 
 if [ "${DB:-sqlite}" = "sqlite" ]; then
   DB_DIR="$(dirname "${DB_NAME:-/data/hc.sqlite}")"
@@ -52,10 +51,7 @@ fi
 gunicorn hc.wsgi:application &
 PIDS+=($!)
 
-wait -n "${PIDS[@]}"
-rc=$?
-for pid in "${PIDS[@]}"; do
-  kill -TERM "$pid" 2>/dev/null || true
-done
-wait || true
+rc=0
+wait -n "${PIDS[@]}" || rc=$?
+cleanup
 exit "${rc}"
