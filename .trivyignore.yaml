@@ -1,0 +1,5 @@
+secrets:
+  - id: stripe-secret-token
+    paths:
+      - "/opt/healthchecks/.venv/lib/python*/site-packages/apprise/plugins/clawdcall.py"
+    statement: "Upstream apprise clawdcall.py line 35 contains a placeholder API key format comment, not a real Stripe secret."
