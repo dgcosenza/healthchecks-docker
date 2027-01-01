@@ -1,1 +1,1 @@
-Hardened rootless Healthchecks.io cron monitor on Debian 13 (trixie-slim), 0 fixable CVEs.
+Healthchecks cron & backup job monitor alerting on missed pings. Rootless Debian 13, 0 CVEs.
